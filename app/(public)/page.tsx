@@ -44,7 +44,7 @@ export default function HomePage() {
         <div className="bg-primary/10 text-primary flex size-16 items-center justify-center rounded-2xl">
           <Wallet className="size-8" />
         </div>
-        <h1 className="max-w-3xl text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+        <h1 className="text-gradient max-w-3xl text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
           Take Control of Your Finances
         </h1>
         <p className="text-muted-foreground max-w-xl text-lg md:text-xl">
@@ -52,7 +52,7 @@ export default function HomePage() {
           fun. Earn XP, unlock achievements, and compete with friends.
         </p>
         <div className="flex gap-3">
-          <Button size="lg" render={<Link href="/dashboard" />}>
+          <Button size="lg" className="glow-primary" render={<Link href="/dashboard" />}>
             Get Started
           </Button>
           <Button size="lg" variant="outline" render={<Link href="/about" />}>

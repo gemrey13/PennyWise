@@ -28,9 +28,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`dark ${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="min-h-svh bg-background font-sans text-foreground antialiased">
+        {/* Ambient gradient orbs */}
+        <div className="fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+          <div className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-purple-600/20 blur-[120px]" />
+          <div className="absolute -bottom-40 -right-40 h-[500px] w-[500px] rounded-full bg-blue-500/15 blur-[120px]" />
+        </div>
+
         <ClerkProvider>
           <TooltipProvider>{children}</TooltipProvider>
           <Toaster richColors position="bottom-right" />

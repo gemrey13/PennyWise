@@ -144,3 +144,15 @@ All 7 milestones complete. The PennyWise finance tracker includes: authenticatio
 - **Final Build**: 0 lint errors, 3 acceptable warnings, all routes compile. Production-ready.
 
 ---
+
+### Visual Overhaul: Premium Dark Fintech Theme
+- **Status**: Complete
+- **globals.css**: Pure black background, translucent glass card/surface tokens, white/12% borders, purple primary accent, purple/teal/emerald/amber/rose chart palette.
+- **Utility Classes**: .glass (bg-white/8, backdrop-blur-xl, border-white/15), .glass-subtle, .text-gradient (white to white/60%), .glow-primary, .glow-emerald, .glow-destructive.
+- **Root Layout**: Forced dark class on html, ambient gradient orbs (purple-600/20 top-left, blue-500/15 bottom-right, blur-[120px]).
+- **Headers**: Glass-morphism treatment (bg-white/[0.03] backdrop-blur-xl border-white/10) on both protected and public headers.
+- **FAB**: glow-emerald on income button, glow-destructive on expense button.
+- **Landing Page**: text-gradient hero heading, glow-primary CTA button.
+- **Build**: 0 lint errors, 3 acceptable warnings, all routes compile. Production-ready.
+
+---

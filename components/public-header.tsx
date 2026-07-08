@@ -16,7 +16,7 @@ export function PublicHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="border-border/40 bg-background/95 supports-backdrop-filter:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-white/[0.03] backdrop-blur-xl">
       <div className="container flex h-14 max-w-screen-2xl items-center px-4">
         <Link href="/" className="mr-6 flex items-center gap-2">
           <Wallet className="h-5 w-5" />

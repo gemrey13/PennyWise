@@ -12,7 +12,7 @@ export function QuickActions() {
       <Button
         onClick={openAddIncome}
         size="lg"
-        className="bg-emerald-600 text-white shadow-lg hover:bg-emerald-700"
+        className="bg-emerald-600 text-white shadow-lg hover:bg-emerald-700 glow-emerald"
       >
         <Plus className="size-4" />
         <TrendingUp className="size-4" />
@@ -22,7 +22,7 @@ export function QuickActions() {
         onClick={openAddExpense}
         size="lg"
         variant="destructive"
-        className="shadow-lg"
+        className="shadow-lg glow-destructive"
       >
         <Plus className="size-4" />
         <TrendingDown className="size-4" />
