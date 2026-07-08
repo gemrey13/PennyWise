@@ -9,6 +9,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { QuickActions } from "@/components/quick-actions";
 import { AddIncomeModal } from "@/components/add-income-modal";
 import { AddExpenseModal } from "@/components/add-expense-modal";
+import { GamificationNotification } from "@/components/gamification-notification";
 
 export default async function ProtectedLayout({
   children,
@@ -30,6 +31,7 @@ export default async function ProtectedLayout({
         <QuickActions />
         <AddIncomeModal />
         <AddExpenseModal />
+        <GamificationNotification />
       </SidebarInset>
     </SidebarProvider>
   );

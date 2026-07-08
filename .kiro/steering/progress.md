@@ -88,3 +88,21 @@
 - **New Dependencies**: recharts@3.8.0, @tanstack/react-table, Shadcn chart/table/card/badge components.
 
 ---
+
+### Milestone 6: Gamification System and Leaderboard
+- **Status**: Complete
+- **XP/Streak Logic (createTransaction server action)**:
+  * After each transaction insert: upserts profile, counts total transactions, calculates streak (yesterday=increment, gap>1 day=reset to 1), awards +10 base XP.
+  * Checks 5 achievement conditions: First Step (1 tx), Consistent Logger (7-day streak), Streak Master (30-day streak), Century Club (100 tx), Diversified (all 3 sources).
+  * Inserts user_achievements for unlocks, adds bonus XP, updates profiles.total_xp and current_streak.
+  * Returns unlocked achievements in ActionResult for client notification. Gamification errors caught silently.
+- **Gamification Notifications**:
+  * Transaction form triggers useGamificationStore.addNotification() for each unlocked achievement.
+  * Custom animated floating pop-up component (not Sonner): fixed top-4 right-4 z-[100], max 3 visible, colored icons (Trophy/Flame/Star), slide-in animation, auto-dismiss 5s.
+  * Wired into protected layout alongside FAB and modals.
+- **Leaderboard Page**:
+  * Podium component: Top 3 visual layout (2nd-1st-3rd order, gold/silver/bronze accents, avatar with initials fallback).
+  * LeaderboardTable: Full ranked Shadcn Table (Rank, User, XP, Streak with flame icon), highlights current user row.
+  * Fetches all profiles ordered by total_xp desc, handles empty/error states.
+
+---

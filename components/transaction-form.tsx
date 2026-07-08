@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/select";
 import { createTransaction } from "@/app/(protected)/actions/transactions";
 import { transactionSchema } from "@/lib/validations/transaction";
+import { useGamificationStore } from "@/store/gamification-store";
 import type { TransactionType, Category } from "@/lib/supabase/types";
 
 interface TransactionFormProps {
@@ -78,6 +79,22 @@ export function TransactionForm({
             ? "Income recorded successfully!"
             : "Expense recorded successfully!"
         );
+
+        // Trigger gamification notifications for unlocked achievements
+        if (result.achievements && result.achievements.length > 0) {
+          const { addNotification } = useGamificationStore.getState();
+          for (const achievement of result.achievements) {
+            const isStreakAchievement =
+              achievement.name === "Consistent Logger" ||
+              achievement.name === "Streak Master";
+            addNotification({
+              type: isStreakAchievement ? "streak-milestone" : "badge-unlocked",
+              title: achievement.name,
+              description: `You earned +${achievement.xpReward} XP!`,
+            });
+          }
+        }
+
         onSuccess();
       } else {
         toast.error(result.error ?? "Something went wrong.");

@@ -30,7 +30,7 @@ export function CategoryChart({ data }: CategoryChartProps) {
             Expense Breakdown
           </CardTitle>
         </CardHeader>
-        <CardContent className="flex h-[300px] items-center justify-center">
+        <CardContent className="flex h-75 items-center justify-center">
           <p className="text-muted-foreground text-sm">
             No expenses this month. Keep it up!
           </p>
@@ -59,7 +59,7 @@ export function CategoryChart({ data }: CategoryChartProps) {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="mx-auto min-h-[300px] w-full max-w-[350px]">
+        <ChartContainer config={chartConfig} className="mx-auto min-h-75 w-full max-w-87.5">
           <PieChart accessibilityLayer>
             <ChartTooltip content={<ChartTooltipContent hideLabel />} />
             <Pie

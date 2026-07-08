@@ -39,7 +39,7 @@ export function MonthlyChart({ data }: MonthlyChartProps) {
             Income vs. Expenses
           </CardTitle>
         </CardHeader>
-        <CardContent className="flex h-[300px] items-center justify-center">
+        <CardContent className="flex h-75 items-center justify-center">
           <p className="text-muted-foreground text-sm">
             No transaction data yet. Start logging to see your trends!
           </p>
@@ -56,7 +56,7 @@ export function MonthlyChart({ data }: MonthlyChartProps) {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
+        <ChartContainer config={chartConfig} className="min-h-75 w-full">
           <BarChart data={data} accessibilityLayer>
             <CartesianGrid vertical={false} />
             <XAxis
