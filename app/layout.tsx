@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const geistMono = Geist_Mono({
@@ -28,13 +29,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${geistSans.variable} ${geistMono.variable}`}
+      className={`dark ${jakarta.variable} ${geistMono.variable}`}
     >
       <body className="min-h-svh bg-background font-sans text-foreground antialiased">
         {/* Ambient gradient orbs */}
         <div className="fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-          <div className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-purple-600/20 blur-[120px]" />
-          <div className="absolute -bottom-40 -right-40 h-[500px] w-[500px] rounded-full bg-blue-500/15 blur-[120px]" />
+          <div className="absolute -top-40 -left-40 h-125 w-125 rounded-full bg-purple-600/20 blur-[120px]" />
+          <div className="absolute -bottom-40 -right-40 h-125 w-125 rounded-full bg-blue-500/15 blur-[120px]" />
         </div>
 
         <ClerkProvider>
