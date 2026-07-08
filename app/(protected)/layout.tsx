@@ -1,3 +1,4 @@
+import { auth } from "@clerk/nextjs/server";
 import {
   SidebarInset,
   SidebarProvider,
@@ -6,11 +7,13 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { AppSidebar } from "@/components/app-sidebar";
 
-export default function ProtectedLayout({
+export default async function ProtectedLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  await auth.protect();
+
   return (
     <SidebarProvider>
       <AppSidebar />

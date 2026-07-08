@@ -1,4 +1,8 @@
-export default function DashboardPage() {
+import { auth } from "@clerk/nextjs/server";
+
+export default async function DashboardPage() {
+  await auth.protect();
+
   return (
     <div className="flex flex-1 flex-col gap-4 p-4">
       <h1 className="text-3xl font-bold">Dashboard</h1>
