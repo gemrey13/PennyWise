@@ -106,3 +106,41 @@
   * Fetches all profiles ordered by total_xp desc, handles empty/error states.
 
 ---
+
+### Milestone 7: Settings Page (Profile, Achievements, Category Manager)
+- **Status**: Complete
+- **Server Actions (app/(protected)/actions/settings.ts)**:
+  * updateProfile: Validates username (2-30 chars, alphanumeric+spaces), upserts profile.
+  * createCategory: Validates name (2-50 chars) + type enum, inserts with userId.
+  * updateCategory: Validates id+name, updates with RLS + explicit userId check.
+  * deleteCategory: Validates id, deletes with RLS enforcement.
+  * All use Zod v4, return ActionResult, revalidate /settings.
+- **Profile Section**:
+  * Stats display: XP (Star icon), Streak (Flame icon), Transaction count (FileText icon).
+  * Username edit form with controlled Input, Save button, useTransition, toast feedback.
+- **Achievements Section**:
+  * Responsive grid (2-3 cols) of all achievements with earned/locked status.
+  * Earned: amber border, CheckCircle icon. Locked: gray border, Lock icon, 60% opacity.
+  * Shows name, description, XP reward badge. Header: earned/total count.
+- **Category Manager**:
+  * Add Category form: name Input + type Select + Add button.
+  * Income/Expense category tables with System (read-only) and Custom (edit/delete) badges.
+  * Inline edit (Pencil to Input+Check/X) and delete (Trash2) for user's custom categories.
+  * All operations use useTransition + server actions + toast notifications.
+
+---
+
+## Core Application: Fully Built
+All 7 milestones complete. The PennyWise finance tracker includes: authentication, database schema with RLS, transaction logging with modals, dashboard analytics with charts, gamified XP/streak/achievements system, community leaderboard, and full settings/category management.
+
+### Milestone 8: Polish, Loading States, Error Boundaries, Landing Page
+- **Status**: Complete
+- **Loading Skeletons**: 4 loading.tsx files (dashboard, transactions, leaderboard, settings) with Shadcn Skeleton components matching each page's layout.
+- **Error Boundaries**: 6 error.tsx files (global, route-group fallback, 4 per-page) with contextual messages and retry buttons.
+- **Custom 404**: app/not-found.tsx with branded 404 layout and Go Home button.
+- **Landing Page**: Hero section (Wallet icon, headline, subtitle, CTAs) + 4 feature cards in responsive grid.
+- **About Page**: Description, Built With tech badges (9 technologies), Key Features list (8 items).
+- **Security Audit**: No hardcoded secrets, clean .gitignore, placeholder-only .env.local.example, safe process.env usage.
+- **Final Build**: 0 lint errors, 3 acceptable warnings, all routes compile. Production-ready.
+
+---
