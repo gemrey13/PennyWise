@@ -6,6 +6,9 @@ import {
 } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
 import { AppSidebar } from "@/components/app-sidebar";
+import { QuickActions } from "@/components/quick-actions";
+import { AddIncomeModal } from "@/components/add-income-modal";
+import { AddExpenseModal } from "@/components/add-expense-modal";
 
 export default async function ProtectedLayout({
   children,
@@ -24,6 +27,9 @@ export default async function ProtectedLayout({
           <span className="text-sm font-medium">PennyWise</span>
         </header>
         <main className="flex flex-1 flex-col">{children}</main>
+        <QuickActions />
+        <AddIncomeModal />
+        <AddExpenseModal />
       </SidebarInset>
     </SidebarProvider>
   );
