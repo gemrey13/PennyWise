@@ -91,11 +91,12 @@ export default function HomePage() {
           <Button
             size="lg"
             className="glow-primary"
+            nativeButton={false}
             render={<Link href="/dashboard" />}
           >
             Get Started
           </Button>
-          <Button size="lg" variant="outline" render={<Link href="/about" />}>
+          <Button size="lg" nativeButton={false} variant="outline" render={<Link href="/about" />}>
             Learn More
           </Button>
         </div>
@@ -194,6 +195,7 @@ export default function HomePage() {
           <Button
             size="lg"
             className="glow-primary"
+            nativeButton={false}
             render={<Link href="/dashboard" />}
           >
             Get Started for Free
