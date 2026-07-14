@@ -53,7 +53,7 @@ export function GamificationNotification() {
   if (visibleNotifications.length === 0) return null;
 
   return (
-    <div className="fixed top-4 right-4 z-[100] flex flex-col gap-3">
+    <div className="fixed top-4 right-4 z-100 flex flex-col gap-3">
       {visibleNotifications.map((notification) => {
         const Icon = ICON_MAP[notification.type];
         return (
